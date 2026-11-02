@@ -188,7 +188,7 @@ To maintain strict systems engineering rigor, two distinct propulsion metrics ar
 
 ## 🛡️ 10. Master System Requirements Verification Matrix
 
-**All six system requirements pass with non-negative engineering margins**:
+**Five of the six original system requirements pass. SYS-REQ-01 iss non-compliant under the corrected physical optical model and requires architecture redesign or formal requirement re-baselining with non-negative engineering margins**:
 
 | Req ID | Parameter / Shall Statement | Threshold | Verification Method | Achieved System Value | Margin / Reserve | Compliance Status |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
@@ -201,7 +201,7 @@ To maintain strict systems engineering rigor, two distinct propulsion metrics ar
 
 ---
 
-## 🔍 9. Architecture Revalidation Trade Study
+## 🔍 11. Architecture Revalidation Trade Study
 
 ### Why Walker 18/3/1 Fails SYS-REQ-01 (< 30 min)
 1. **The Nocturnal Gap:** Solar elevation filtering ($\beta_{\odot} \ge 10.0^\circ$) eliminates nighttime passes. Nocturnal darkness (~12 hours) creates an unavoidable gap every night, mathematically preventing any low-Earth-orbit pure-optical constellation from achieving a 24/7 continuous mean revisit of $< 30\text{ minutes}$.
@@ -212,17 +212,18 @@ To maintain strict systems engineering rigor, two distinct propulsion metrics ar
 * **Option 1: Optical Fleet Scaling ($N \ge 48 - 72$):** Achieving sub-30-minute revisit during daylight hours requires scaling to $\ge 48$ satellites across 6–8 SSO planes clustered between 09:00 and 15:00 LTAN. However, this violates mass and cost constraints ($N \le 24$) and leaves night coverage unaddressed.
 * **Option 2: Along-Track Pitch Steering:** Expanding pitch agility to $\pm 30^\circ$ or $\pm 45^\circ$ increases pass duration from 30 seconds to 3–4 minutes, but does not increase pass frequency.
 * **Option 3: Low-Inclination Non-SSO ($i \approx 20^\circ - 25^\circ$):** Placing satellites at an inclination matching Vietnam's latitude increases pass frequency over the target by $3\times$. However, it drifts through local solar times (non-SSO), fails to observe at night, and violates SYS-REQ-02.
-* **Option 4: Hybrid Optical + SAR Architecture (Recommended Solution):**  
-  Deploying a hybrid constellation comprising **12 Optical VNIR satellites** and **6 Synthetic Aperture Radar (SAR X-band) satellites** resolves the requirement:
-  * SAR provides active microwave illumination, enabling 24/7 day-and-night imaging through cloud cover and precipitation.
-  * Utilizing all 14.7 weekly passes (day and night) collapses the continuous revisit time to $< 1.5 - 2.0\text{ hours}$.
+* **Option 4: Hybrid Optical + SAR Architecture (Promising, but SYS-REQ-01 Compliance Not Yet Demonstrated):**  
+  Deploying a hybrid fleet comprising **12 Optical VNIR satellites** and **6 Synthetic Aperture Radar (SAR X-band) satellites** eliminates the nocturnal and weather limitations:
+  * **All-Weather Capability:** Active microwave radar penetrates darkness, cloud cover, and precipitation, utilizing all 14.7 weekly geometric passes (day and night) to reduce continuous revisit time to **$\approx 1.5 - 2.0\text{ hours}$ ($90 - 120\text{ minutes}$)**.
+  * **SYS-REQ-01 Compliance Limitation:** While a dramatic operational improvement, **compliance with the original sub-30-minute threshold is not demonstrated** with an 18-satellite fleet, as 90–120 minutes remains well above the 30-minute limit.
+  * **Quantitative Sizing Analysis:** Delivering continuous $< 30\text{ minute}$ revisit 24/7 across Vietnam's 1,712 km longitude span requires 48 passes per day per target. Accounting for orbital mechanics ($T_{\text{orbit}} = 94.62\text{ min}$) and operational SAR swath constraints, a quantitative sizing analysis indicates that an expanded constellation of **at least 48 to 64 satellites across 6 to 8 orbital planes** would be required to satisfy the original SYS-REQ-01 requirement.
 * **Option 5: Requirement Re-baselining:**  
   If the constellation remains purely optical ($N = 18$), SYS-REQ-01 should be formally re-baselined to:  
   *"Achieve a mean daytime revisit time of $< 4.0\text{ hours}$ (240 minutes) during sunlit hours ($\beta_{\odot} \ge 10.0^\circ$)"*.
 
 ---
 
-## 🚀 11. Quickstart: Reproducing the 7-Day Simulation
+## 🚀 12. Quickstart: Reproducing the 7-Day Simulation
 
 ### Prerequisites
 * Python 3.10+
@@ -245,7 +246,7 @@ pip install -r requirements.txt
 pytest tests/
 
 # 5. Run the high-fidelity 7-day numerical simulation
-python3 src/session12_v2.py
+python3 src/session12.py
 ```
 
 ## 🛠️ Key Assumptions & Limitations
