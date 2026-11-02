@@ -47,11 +47,34 @@ The territorial extent of Vietnam spans from 102.0°E to 118.0°E, representing 
 | **Option A: Pure-Optical Fleet Scaling** | Scale to 48 - 72 satellites across 6 - 8 SSO planes clustered between 09:00 and 15:00 LTAN. | **FAIL** (Overnight gaps remain) | Achieves daytime revisit < 30 min during peak sunlight hours. | 3x to 4x cost and launch manifest increase; zero nocturnal capability. |
 | **Option B: Enhanced Along-Track Pitch Steering** | Expand pitch agility to +/-30° or +/-45° for look-ahead/look-back imaging. | **FAIL** (Pass frequency unchanged) | Extends pass duration from 30 s to 3-4 min; enables stereo imaging. | Does not increase the number of daily satellite passes; daytime revisit remains ~4.0 hours. |
 | **Option C: Low-Inclination Non-SSO Orbit** | Shift inclination to i ~ 20° - 25° at 500 km altitude. | **FAIL** (Nighttime gap remains) | Concentrates all 18 satellites over tropical latitudes, increasing pass frequency by ~3x. | Drifts through local solar times; non-SSO violates SYS-REQ-02; optical imaging remains blind at night. |
-| **Option D: Hybrid Optical + SAR Constellation (Recommended)** | Deploy 12 Optical VNIR satellites + 6 Synthetic Aperture Radar (SAR X-band) satellites. | **FEASIBLE (24/7 All-Weather)** | SAR provides active microwave illumination, enabling 24/7 imaging through clouds, rain, and darkness. | Higher bus power demand (SAR duty cycle) and heavier payload mass. |
+| **Option D: Hybrid Optical + SAR Constellation** | Deploy 12 Optical VNIR satellites + 6 Synthetic Aperture Radar (SAR X-band) satellites. | **Promising, but SYS-REQ-01 compliance not yet demonstrated** | Resolves day/night and all-weather gap; eliminates nocturnal blackout; achieves ~1.5 - 2.0 hr revisit. | Fails original < 30-min threshold (90-120 min > 30 min); requires 48–64 satellites for true 24/7 sub-30-min revisit; higher bus power/mass. |
 | **Option E: Requirement Re-baselining** | Retain Walker 18/3/1; redefine SYS-REQ-01 to target daytime mean revisit < 4.0 hours. | **PASS** (Under re-baselined criteria) | Preserves current 18-satellite mass and cost budget; aligns with physical small-sat limits. | Requires formal customer and stakeholder baseline change approval. |
+
+
+### ### 3.1 Detailed Analysis of Option D: Hybrid Optical + SAR & Quantitative Sizing
+
+#### Technical Capability & Day/Night Mitigation
+The primary failure mode of a pure-optical constellation is the ~12-hour nocturnal tropical window where passive VNIR sensors cannot observe. Integrating active microwave Synthetic Aperture Radar (SAR X-band) sensors directly resolves the day/night and weather limitations:
+* **All-Weather, Day/Night Imaging:** SAR emits coherent radar pulses, penetrating night darkness, heavy cloud cover, and monsoonal precipitation.
+* **Revisit Performance of 12 Optical + 6 SAR Fleet:** Utilizing all 14.7 geometric weekly transits (both ascending and descending tracks) collapses the continuous mean revisit time from **19.4 hours (1,163.74 min) down to approximately 1.5 to 2.0 hours (90 to 120 min)**.
+
+#### Quantitative Architecture Sizing for Strict SYS-REQ-01 (< 30 Minutes)
+While an 18-satellite hybrid fleet (12 Optical + 6 SAR) represents a transformative operational improvement, **it does not satisfy SYS-REQ-01 in its original definition (< 30.0 minutes)**, as 90–120 minutes remains 3x to 4x above the threshold.
+
+To determine what fleet size would mathematically achieve a true continuous 24/7 revisit under 30.0 minutes across Vietnam:
+1. **Required Temporal Frequency:** Achieving a continuous 24/7 revisit interval of $< 30\text{ minutes}$ over a specific ground target requires at least **48 distinct observation opportunities per day** per node ($24\text{ hours} \times 2$).
+2. **Single Spacecraft Contact Frequency:** A satellite in a 500 km LEO orbit ($T_{\text{orbit}} = 94.62\text{ min}$) completes ~15.2 orbits per day. Due to Earth rotation ($\approx 24.5^\circ$ longitudinal shift per orbit), a single satellite typically provides only 1 to 2 opportunities per day over a given regional target, even with cross-track electronic/mechanical steering.
+3. **Swath Coverage Geometry:** At 16°N latitude, Vietnam’s territorial domain spans 1,712 km in longitude. A high-resolution SAR swath (e.g., Stripmap mode: 30–50 km; ScanSAR/Wide mode: 150–250 km) covers only a fraction of this width per pass.
+4. **Constellation Sizing Conclusion:** 
+   * To deliver 48 imaging passes distributed evenly every 30 minutes around the clock, an operational fleet requires **at least 48 to 64 satellites** distributed across **6 to 8 orbital planes** (e.g., Walker 48/6/1 or 64/8/1) with dedicated SAR payloads.
+   * Within the approved project boundary ($N \le 24$ small satellites, $m_{\text{wet}} \le 150\text{ kg}$), a continuous 24/7 sub-30-minute revisit cannot be demonstrated, even with a hybrid architecture.
 
 ---
 
 ## 4. Conclusion & Recommendations
-1. **Physical Reality:** Under realistic optical illumination and LVLH pointing constraints, a 18-satellite pure-optical SSO constellation cannot physically achieve a continuous 24/7 mean revisit time of < 30 minutes.
-2. **Path Forward:** The optimal path to satisfying rapid all-weather revisit over Vietnam is transitioning to a **Hybrid Optical-SAR constellation** (Option D) or formally re-baselining the optical requirement (Option E) to evaluate daylight operations independently.
+1. **Physical Reality of Low-Earth Orbit:** Under realistic optical illumination and LVLH pointing constraints, an 18-satellite pure-optical SSO constellation cannot physically achieve a continuous 24/7 mean revisit time of $< 30\text{ minutes}$ due to the nocturnal gap.
+2. **Assessment of Hybrid Optical + SAR Architecture:** The 12 Optical + 6 SAR hybrid architecture is a highly promising operational concept that eliminates the nighttime gap and provides ~1.5 to 2.0 hour revisit. However, **SYS-REQ-01 compliance (< 30 min) is not demonstrated under an 18-satellite fleet**, as achieving sub-30-minute 24/7 revisit requires an expanded architecture of 48 to 64 satellites.
+3. **Formal Recommendation:** To align system requirements with real-world physics and small-satellite economics:
+   * **Recommended Path:** Formally re-baseline SYS-REQ-01 (Option E) to separate daytime optical performance from all-weather capabilities, defining:
+     * *Daytime Optical Mean Revisit:* $\le 4.0\text{ hours}$ (240 minutes) during sunlit passes ($\beta_{\odot} \ge 10.0^\circ$).
+     * *All-Weather / Nighttime Revisit:* Allocate to Phase C/D hybrid expansion with SAR payloads, targeting a $1.5 - 2.0\text{ hour}$ revisit cadence.
