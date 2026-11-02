@@ -5,8 +5,8 @@
 
 [![Python Version](https://img.shields.io/badge/Python-3.11%2B-blue.svg)](https://www.python.org/)
 [![Astrodynamics](https://img.shields.io/badge/Astrodynamics-Walker%20Delta-orange.svg)]()
-[![System Status](https://img.shields.io/badge/SYS--STATUS-VERIFIED-brightgreen.svg)]()
-[![System Margins](https://img.shields.io/badge/SYS--MARGINS-NON--NEGATIVE-blueviolet.svg)]()
+[![Requirements Status](https://img.shields.io/badge/Requirements-5%20of%206%20Pass-orange.svg)]()
+[![SYS-REQ-01](https://img.shields.io/badge/SYS--REQ--01-FAIL%20(Under%20Optical)-red.svg)]()
 [![License](https://img.shields.io/badge/License-MIT-lightgrey.svg)]()
 
 ---
@@ -188,7 +188,7 @@ To maintain strict systems engineering rigor, two distinct propulsion metrics ar
 
 ## 🛡️ 10. Master System Requirements Verification Matrix
 
-**Five of the six original system requirements pass. SYS-REQ-01 iss non-compliant under the corrected physical optical model and requires architecture redesign or formal requirement re-baselining with non-negative engineering margins**:
+**Five of the six original system requirements pass. SYS-REQ-01 is non-compliant under the corrected physical optical model and requires architecture redesign or formal requirement re-baselining with non-negative engineering margins**:
 
 | Req ID | Parameter / Shall Statement | Threshold | Verification Method | Achieved System Value | Margin / Reserve | Compliance Status |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
@@ -211,7 +211,7 @@ To maintain strict systems engineering rigor, two distinct propulsion metrics ar
 ### Trade Space Exploration & Alternative Concepts
 * **Option 1: Optical Fleet Scaling ($N \ge 48 - 72$):** Achieving sub-30-minute revisit during daylight hours requires scaling to $\ge 48$ satellites across 6–8 SSO planes clustered between 09:00 and 15:00 LTAN. However, this violates mass and cost constraints ($N \le 24$) and leaves night coverage unaddressed.
 * **Option 2: Along-Track Pitch Steering:** Expanding pitch agility to $\pm 30^\circ$ or $\pm 45^\circ$ increases pass duration from 30 seconds to 3–4 minutes, but does not increase pass frequency.
-* **Option 3: Low-Inclination Non-SSO ($i \approx 20^\circ - 25^\circ$):** Placing satellites at an inclination matching Vietnam's latitude increases pass frequency over the target by $3\times$. However, it drifts through local solar times (non-SSO), fails to observe at night, and violates SYS-REQ-02.
+* **Option 3: Low-Inclination Non-SSO ($i \approx 20^\circ - 25^\circ$):** Placing satellites at an inclination matching Vietnam's latitude increases pass frequency over the target by $3\times$. However, it drifts through local solar times (non-SSO), fails to observe at night, and would require re-baselining the selected SSO orbital architecture and mission assumptions.
 * **Option 4: Hybrid Optical + SAR Architecture (Promising, but SYS-REQ-01 Compliance Not Yet Demonstrated):**  
   Deploying a hybrid fleet comprising **12 Optical VNIR satellites** and **6 Synthetic Aperture Radar (SAR X-band) satellites** eliminates the nocturnal and weather limitations:
   * **All-Weather Capability:** Active microwave radar penetrates darkness, cloud cover, and precipitation, utilizing all 14.7 weekly geometric passes (day and night) to reduce continuous revisit time to **$\approx 1.5 - 2.0\text{ hours}$ ($90 - 120\text{ minutes}$)**.
@@ -267,7 +267,7 @@ vietnam-earth-observation-constellation/
 ├── README.md                 # Project overview and instructions
 ├── requirements.txt          # Python dependency packages (NumPy, Pandas, etc.)
 ├── src/                      # Simulation source code
-│   ├── session1.py ~ s10.py  # Calculation and verification orbit propagation simulation
+│   ├── session12.py          # Canonical 7-day numerical propagation script
 ├── results/                  # Simulation output data (132-grid & strategic targets)
 ├── figures/                  # Orbit plots, J2 perturbation graphs, and coverage maps
 ├── docs/                     # Astrodynamics theory and reference documents
